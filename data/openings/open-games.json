@@ -1,0 +1,51 @@
+[
+{"id":"italian-game","title":"Italian Game","level":"beginner","category":"Open Games","summary":"Rapid development with the bishop aimed at f7.",
+"history":"Analysed by Italian players such as Greco in the 16th and 17th centuries and still common at every level.",
+"ideas":["Develop knight and bishop quickly and castle early.","The bishop on c4 watches f7, Black's weakest square.","Prepare d4 with c3 to build a broad centre."],
+"plans":{"white":["c3 and d3, then re-route the queen's knight d2-f1-g3.","Strike with d4 once the king is safe."],"black":["Mirror development with Bc5 or Nf6 and keep e5 defended.","Seek the ...d5 break to free the position."]},
+"mistakes":["Attacking f7 with Ng5 and Bxf7+ before there is enough support.","Playing d4 without preparation and losing the e4 pawn."],
+"tactics":["Pressure on f7","The d4 central fork trick","Pins along the e-file after castling"],
+"lines":[
+{"name":"Giuoco Pianissimo","moves":[["e4","Takes the centre and opens lines for the queen and f1 bishop."],["e5","Black claims an equal share of the centre."],["Nf3","Develops with tempo by attacking e5."],["Nc6","Defends e5 and develops."],["Bc4","The Italian move: the bishop eyes f7."],["Bc5","Black develops symmetrically, eyeing f2."],["c3","Prepares d4 and gives the bishop a retreat on c2."],["Nf6","Develops and attacks e4."],["d3","Quietly protects e4; the slow plan keeps the tension."],["d6","Supports e5 and opens the c8 bishop."],["O-O","King safety before any pawn break."],["O-O","Both sides are developed and the manoeuvring battle begins."]]},
+{"name":"Central strike 5.d4","moves":["e4","e5","Nf3","Nc6","Bc4","Bc5","c3","Nf6",["d4","The direct approach: challenge the bishop and grab the centre."],["exd4","Black must take, or lose ground."],["cxd4","White obtains a pawn pair on d4 and e4."],["Bb4+","Essential: the check gains time before White consolidates."],["Bd2","Blocks and offers a trade."],["Bxd2+","Trading eases Black's development."],["Nbxd2","Recaptures while developing."],["d5","The key counter-blow that breaks White's centre."]]},
+{"name":"Two Knights: 4.Ng5","moves":["e4","e5","Nf3","Nc6","Bc4",["Nf6","The Two Knights Defence invites sharp play."],["Ng5","Attacks f7 twice."],["d5","The only good way to block the bishop."],["exd5","White wins a pawn for now."],["Na5","Instead of recapturing, Black hits the c4 bishop."],["Bb5+","An in-between check keeps the extra pawn."],["c6","Offers a second pawn to open lines."],["dxc6",""],["bxc6",""],["Be2","Black has a lead in development as compensation."],["h6","Kicks the knight and seizes the initiative."]]}
+]},
+{"id":"ruy-lopez","title":"Ruy Lopez","level":"intermediate","category":"Open Games","summary":"Long-term pressure on the knight that defends e5.",
+"history":"Named after the 16th-century Spanish priest Ruy López de Segura.",
+"ideas":["Bb5 pressures the defender of e5 rather than winning it at once.","Build the centre slowly with c3 and d4.","Keep the light-squared bishop on the a2-g8 diagonal."],
+"plans":{"white":["c3, h3, d4 and the knight tour d2-f1-g3.","Kingside pressure in closed positions."],"black":["...a6 and ...b5 to push the bishop back.","Queenside expansion with ...Na5 and ...c5."]},
+"mistakes":["Thinking 4.Bxc6 followed by 5.Nxe5 wins a pawn: ...Qd4 regains it.","Playing d4 without h3 and allowing an annoying ...Bg4 pin."],
+"tactics":["The Noah's Ark trap, which catches the bishop on b3","Discovered attacks on the e-file"],
+"lines":[
+{"name":"Closed Ruy Lopez","moves":[["e4","Claims the centre."],["e5","Black does the same."],["Nf3","Attacks e5."],["Nc6","Defends."],["Bb5","The Ruy Lopez: pressure on e5's defender."],["a6","Asks the bishop to decide."],["Ba4","Keeps the pressure."],["Nf6","Counter-attacks e4."],["O-O","White can allow ...Nxe4 because the e-file will open."],["Be7","Blocks the e-file and prepares to castle."],["Re1","Protects e4, so Bxc6 now becomes a real threat."],["b5","Removes the threat by chasing the bishop."],["Bb3","The bishop now targets f7."],["d6","Secures e5."],["c3","Prepares d4 and saves the bishop from ...Na5."],["O-O",""],["h3","Stops ...Bg4 before playing d4."]]},
+{"name":"Exchange Variation","moves":["e4","e5","Nf3","Nc6","Bb5","a6",["Bxc6","Trades bishop for knight to damage Black's pawns."],["dxc6","Opens lines for queen and bishop."],["O-O","Now e5 is a real threat."],["f6","A solid defence of e5."],["d4","White wants a trade into an endgame with a healthy kingside majority."],["exd4",""],["Nxd4",""],["c5",""],["Nb3",""],["Qxd1",""],["Rxd1","Black has the bishop pair; White has the better pawn structure."]]}
+]},
+{"id":"scotch-game","title":"Scotch Game","level":"beginner","category":"Open Games","summary":"Opens the centre on move three.",
+"ideas":["An early d4 gives White open lines and free piece play.","Black gets equally active squares for pieces.","Learn who benefits from each pawn exchange."],
+"plans":{"white":["Use the space edge from the e4 pawn.","Quick development and long castling in some lines."],"black":["Attack e4 and d4 with pieces.","Break with ...d5 to equalise."]},
+"mistakes":["Recapturing on d4 with the queen and ignoring ...Nxd4 ideas.","Leaving e4 undefended after ...Nf6."],
+"tactics":["Forks on d4","The e-file pin after castling"],
+"lines":[
+{"name":"Classical 4...Bc5","moves":["e4","e5","Nf3","Nc6",["d4","The Scotch: White opens the centre at once."],["exd4","Black accepts the challenge."],["Nxd4","A centralised knight."],["Bc5","Develops while attacking d4."],["Be3","Defends the knight and offers a trade."],["Qf6","Adds a third attacker to d4."],["c3","Overprotects the knight."],["Nge7","Develops without blocking the queen."],["Bc4","Active development toward f7."]]},
+{"name":"Mieses Variation","moves":["e4","e5","Nf3","Nc6","d4","exd4","Nxd4",["Nf6","Counter-attacks e4."],["Nxc6","Trades so that e5 can gain time."],["bxc6",""],["e5","Attacks the f6 knight."],["Qe7","Pins the e5 pawn."],["Qe2","Breaks the pin while guarding e5."],["Nd5","The knight finds a fine central square."],["c4","Challenges it again; a double-edged position follows."]]}
+]},
+{"id":"kings-gambit","title":"King's Gambit","level":"intermediate","category":"Open Games","summary":"A pawn sacrifice for the centre and the f-file.",
+"history":"The favourite opening of the Romantic era of the 19th century.",
+"ideas":["f4 lures the e5 pawn away from the centre.","White aims for d4 and an open f-file.","The cost is a weaker white king."],
+"plans":{"white":["d4, Bxf4 and castle to use the f-file."],"black":["Return the pawn at the right time with ...d5.","Target the e1-h4 diagonal."]},
+"mistakes":["Allowing ...Qh4+ without an answer.","Clinging to the extra pawn and falling behind in development."],
+"tactics":["Checks on h4","Sacrifices on f7"],
+"lines":[
+{"name":"Accepted: 3.Nf3","moves":["e4","e5",["f4","The King's Gambit: a wing pawn for central control."],["exf4","Accepted."],["Nf3","Stops the ...Qh4+ check."],["g5","Holds the f4 pawn."],["h4","Attacks the pawn chain immediately."],["g4","Advances with tempo."],["Ne5","The Kieseritzky: the knight takes a strong central post."],["Nf6","Develops and hits e4."],["d4","White builds the centre."],["d6","Challenges the knight."],["Nd3","Retreats while eyeing f4."],["Nxe4",""],["Bxf4","White regains the pawn with active pieces."]]},
+{"name":"Declined: 2...Bc5","moves":["e4","e5","f4",["Bc5","Declines and uses the weakened a7-g1 diagonal."],["Nf3","Note that fxe5?? would lose to ...Qh4+."],["d6","Now e5 is safely defended."],["c3","Prepares d4 to shut out the bishop."],["Nf6",""],["d4",""],["exd4",""],["cxd4",""],["Bb4+","Black gains time with check."]]}
+]},
+{"id":"vienna-game","title":"Vienna Game","level":"beginner","category":"Open Games","summary":"Develop the queen's knight first and keep f4 in reserve.",
+"ideas":["Nc3 supports e4 and keeps the f-pawn free.","A delayed f4 gives a safer King's Gambit.","Black's best answer is usually a quick ...d5."],
+"plans":{"white":["f4 to open the f-file, or a quiet g3 set-up."],"black":["Counter in the centre with ...Nf6 and ...d5."]},
+"mistakes":["Black answering 3.f4 with 3...exf4, which lets 4.e5 chase the knight home."],
+"tactics":["e5 advance against the f6 knight","Qh5 threats against f7"],
+"lines":[
+{"name":"Vienna Gambit","moves":["e4","e5",["Nc3","The Vienna: flexible and solid."],["Nf6","The most active reply."],["f4","The Vienna Gambit."],["d5","Strike back in the centre rather than take."],["fxe5","White gains space."],["Nxe4","The knight occupies a strong square."],["Nf3","Develops and stops ...Qh4+."],["Be7",""],["d4",""],["O-O","Black is safe and will break with ...c5 or ...f6."]]},
+{"name":"Bishop system with ...Nc6","moves":["e4","e5","Nc3",["Nc6","Solid development."],["Bc4","Aims at f7."],["Nf6",""],["d3","Supports e4."],["Na5","Hunts the strong bishop."],["Nge2",""],["Nxc4",""],["dxc4","The doubled pawns control d5."]]}
+]}
+]
