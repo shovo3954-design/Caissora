@@ -1,2 +1,5 @@
+
 Flask>=3.0,<4
 chess>=1.11,<3
+gunicorn
+psycopg[binary]
