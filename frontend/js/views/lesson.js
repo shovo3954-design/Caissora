@@ -74,6 +74,11 @@ export async function lessonView(id) {
     else if (chosen !== null) stage.firstChild.selectLine(chosen);
     else show("learn");
   }
+
+  const nextLine = isOpening && button("Next line ▶", () => {
+    picker.value = String(chosen === null ? 0 : (chosen + 1) % lesson.lines.length);
+    pick();
+  });
   function show(mode) {
     current = mode;                                   // ← new
     for (const tab of tabs.children) tab.setAttribute("aria-pressed", tab.dataset.mode === mode);
@@ -116,7 +121,7 @@ export async function lessonView(id) {
   return h("div", { class: "stack" },
     h("a", { href: `#/${lesson.module}` }, `← ${lesson.category}`),
     head,                                                        // ← was pageHead(lesson.title, lesson.summary),
-    h("div", { class: "row" }, tabs, toggle("completed", "✓ Completed", "Mark complete"), toggle("bookmarked", "★ Bookmarked", "☆ Bookmark"), picker),   // ← added picker
+    h("div", { class: "row" }, tabs, toggle("completed", "✓ Completed", "Mark complete"), toggle("bookmarked", "★ Bookmarked", "☆ Bookmark"), picker, nextLine),
     stage,
     !isOpening && review(lesson),
     h("section", { class: "card stack" }, h("h3", {}, "Your notes"), note,

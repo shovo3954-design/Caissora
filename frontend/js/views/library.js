@@ -8,9 +8,17 @@ const INTRO = {
   endgame: ["Endgame", "The essential positions and the techniques that convert or save them."],
 };
 
+const LEVELS = ["beginner", "intermediate", "advanced"];
+
+function difficulty(level) {
+  const rank = LEVELS.indexOf(level) + 1;
+  return h("span", { class: "difficulty", role: "img", "aria-label": `Difficulty ${rank} of 3` },
+    LEVELS.map((_, i) => h("i", { class: i < rank ? "on" : "" })));
+}
+
 export function lessonCard(lesson, completed, extra) {
   return h("a", { class: "card lesson-card", href: `#/lesson/${lesson.id}` },
-    h("div", { class: "row" }, h("span", { class: "tag" }, lesson.level), completed.has(lesson.id) && h("span", { class: "tag done" }, "Completed"), extra && h("span", { class: "tag" }, extra)),
+    h("div", { class: "row" }, h("span", { class: "tag" }, lesson.level), completed.has(lesson.id) && h("span", { class: "tag done" }, "Completed"), extra && h("span", { class: "tag" }, extra), difficulty(lesson.level)),
     h("h3", {}, lesson.title), h("span", { class: "muted" }, lesson.summary));
 }
 

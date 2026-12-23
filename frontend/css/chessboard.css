@@ -1,7 +1,8 @@
-.trainer { display: grid; grid-template-columns: minmax(0, 560px) minmax(260px, 1fr); gap: 24px; align-items: start; }
-.board-wrap { width: 100%; max-width: min(560px, calc(100vh - 110px)); min-width: 0; }
+.trainer { display: grid; grid-template-columns: minmax(0, 760px) minmax(300px, 1fr); gap: 24px; align-items: start; }
+.board-wrap { width: 100%; max-width: min(760px, calc((100vh - 250px) * 1.12)); min-width: 0; }
 .board { position: relative; touch-action: none; user-select: none; }
 .board [class*="hide-notation"] { width: 100%; }
+.board-flat { position: relative; }
 .board-overlay { position: absolute; inset: 2px 2px auto 2px; aspect-ratio: 1; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); pointer-events: none; z-index: 5; }
 .board-overlay div { position: relative; font-size: 11px; font-weight: 600; }
 .board-overlay .last { background: rgba(230, 200, 60, .45); mix-blend-mode: multiply; }
@@ -17,8 +18,9 @@
 .promotion .row img { width: 56px; height: 56px; }
 .moves { display: flex; flex-wrap: wrap; gap: 4px; }
 .moves button { font: inherit; background: none; border: 0; color: var(--text); padding: 2px 7px; border-radius: 6px; cursor: pointer; }
+.moves button { transition: background .18s, color .18s, box-shadow .18s; }
 .moves button:hover { background: var(--surface-2); }
-.moves button.current { background: var(--accent); color: var(--accent-ink); }
+.moves button.current { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 8px rgba(214, 173, 89, .35); }
 .moves .num { color: var(--muted); padding: 2px 0 2px 6px; }
 .note { font: 1.05rem/1.6 var(--serif); min-height: 3.2em; }
 .fen { width: 100%; font: 12px ui-monospace, Menlo, monospace; }

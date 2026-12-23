@@ -24,6 +24,28 @@ function explain(game, move) {
   return facts.join(", ") || "improves the position";
 }
 
+const SVG = "http://www.w3.org/2000/svg";
+
+/** SVG arrow from one square to another, in board units (each square is 1 by 1). */
+function arrowShape(from, to, orientation) {
+  const centre = (square) => {
+    const file = square.charCodeAt(0) - 97;
+    const rank = Number(square[1]) - 1;
+    return orientation === "white" ? [file + 0.5, 7.5 - rank] : [7.5 - file, rank + 0.5];
+  };
+  const [x1, y1] = centre(from);
+  const [x2, y2] = centre(to);
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const [dx, dy] = [(x2 - x1) / length, (y2 - y1) / length];
+  const at = (along, side) => `${x1 + dx * along - dy * side},${y1 + dy * along + dx * side}`;
+  const shape = document.createElementNS(SVG, "polygon");
+  shape.setAttribute("points", [at(0.3, 0.09), at(length - 0.45, 0.09), at(length - 0.45, 0.26), at(length, 0),
+    at(length - 0.45, -0.26), at(length - 0.45, -0.09), at(0.3, -0.09)].join(" "));
+  shape.setAttribute("fill", "#15803d");
+  shape.setAttribute("opacity", "0.8");
+  return shape;
+}
+
 export function createCoach(explorer) {
   const fill = h("div", { style: "background:#f4f1e8;height:50%;transition:height .3s" });
   const bar = h("div", { role: "img", "aria-label": "Evaluation bar",
@@ -32,9 +54,12 @@ export function createCoach(explorer) {
   const advice = h("div", { class: "feedback", role: "status" });
   const lesson = h("div", {});
   const toggle = h("input", { type: "checkbox", checked: true, onchange: () => update(explorer.current) });
+  const arrows = h("input", { type: "checkbox", checked: true, onchange: () => drawArrow() });
+    const bestBox = h("input", { type: "checkbox", onchange: () => update(explorer.current) });
+  const bestText = h("p", {});
   const panel = h("section", { class: "card stack" }, h("h3", {}, "Stockfish coach"),
-    h("label", { class: "row" }, toggle, "Engine on"), score, advice, lesson);
-
+    h("label", { class: "row" }, toggle, "Engine on"), h("label", { class: "row" }, arrows, "Show suggestion arrow"),
+    h("label", { class: "row" }, bestBox, "Always show the best move"), score, bestText, advice, lesson);
   // Put the bar to the left of the board.
   const board = explorer.board.element;
   const row = h("div", { style: "display:flex;gap:8px" });
@@ -42,7 +67,21 @@ export function createCoach(explorer) {
   board.style.flex = "1";
   row.append(bar, board);
 
-  const orient = () => { bar.style.flexDirection = explorer.board.orientation === "white" ? "column-reverse" : "column"; };
+  // The arrow sits above the pieces and lets clicks pass through to the board.
+  const layer = document.createElementNS(SVG, "svg");
+  layer.setAttribute("viewBox", "0 0 8 8");
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.cssText = "position:absolute;left:2px;top:2px;width:calc(100% - 4px);aspect-ratio:1;pointer-events:none;z-index:6";
+  board.append(layer);
+  let suggestion = null; // { from, to }
+  const drawArrow = () => layer.replaceChildren(...(suggestion && arrows.checked
+    ? [arrowShape(suggestion.from, suggestion.to, explorer.board.orientation)] : []));
+  const suggest = (move) => { suggestion = move; drawArrow(); };
+
+  const orient = () => {
+    bar.style.flexDirection = explorer.board.orientation === "white" ? "column-reverse" : "column";
+    drawArrow();
+  };
   const onKey = () => setTimeout(orient);
   explorer.boardColumn.addEventListener("click", orient);
   document.addEventListener("keydown", onKey);
@@ -90,8 +129,9 @@ export function createCoach(explorer) {
         button("Play it on the board", () => play(node, steps), { "data-action": "play" }));
     };
     challenge = { node, best: steps[0].san };
-    lesson.replaceChildren(h("p", {}, `Can you find ${SIDE[solver]}'s best move? Play it on the board.`),
-      button("Show the punishment", reveal, { class: "btn primary" }));
+    suggest(toMove(pv[0]));
+    lesson.replaceChildren(h("p", {}, h("strong", {}, `${SIDE[solver]} can punish it with ${steps[0].san}`), ` (${steps[0].why}).`),
+      button("Show the whole line", reveal, { class: "btn primary" }));
   }
 
   /** Plays the punishment move by move, slowly enough for each animation to finish. */
@@ -111,8 +151,12 @@ export function createCoach(explorer) {
     const mine = ticket;
     orient();
     stopEngine();
+    suggest(null);
+    bestText.textContent = "";
     if (path.includes(node)) { // keep the explanation on screen while the punishment is shown
       say("Showing the punishment. Use Back and Next to replay it.");
+      const next = path[path.indexOf(node) + 1];
+      if (next) suggest({ from: next.lastMove[0], to: next.lastMove[1] });
       const line = await evaluate(node.fen).catch(() => null);
       if (line && mine === ticket) showScore(line);
       return;
@@ -131,6 +175,11 @@ export function createCoach(explorer) {
       const after = await evaluate(node.fen);
       if (!after || mine !== ticket) return;
       showScore(after);
+      if (bestBox.checked && after.pv.length) {
+        const best = new Chess(node.fen).move(toMove(after.pv[0]));
+        bestText.textContent = `Best move for ${SIDE[best.color]}: ${best.san}`;
+        suggest(toMove(after.pv[0]));
+      }
       if (!before) return say("Play or step through a move and I will check it.");
 
       const mover = node.parent.fen.split(" ")[1];
